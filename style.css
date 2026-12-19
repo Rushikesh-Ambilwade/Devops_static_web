@@ -1,0 +1,66 @@
+/* Layout idea: one long vertical dive; sticky depth gauge on the left, zone text on the right, background deepens per zone. */
+:root{
+  --surface:#0f5c7a; --twilight:#0b3a57; --midnight:#071f35; --abyss:#040f1d; --hadal:#02060d;
+  --ink:#e8f1f5; --muted:#9db8c6; --accent:#7fe3d2; --glow:#f2c14e;
+  --display:"Instrument Serif",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--hadal);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.gauge{position:fixed;left:0;top:0;bottom:0;width:150px;z-index:5;padding:28px 18px;display:flex;flex-direction:column;gap:18px;font-family:var(--mono);font-size:12px;color:var(--muted);pointer-events:none}
+.gauge .rail{position:relative;flex:1;width:2px;background:rgba(232,241,245,.2);margin-left:6px}
+.gauge .dot{position:absolute;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 14px var(--glow);top:0}
+.gauge .ticks span{position:absolute;left:16px;transform:translateY(-50%);white-space:nowrap}
+.gauge .read{color:var(--ink)}
+.gauge .read b{display:block;font-size:26px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.gauge .read small{display:block;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:860px){
+  .gauge{top:0;bottom:auto;left:0;right:0;width:auto;height:auto;flex-direction:row;align-items:center;gap:16px;padding:10px 16px;background:rgba(2,6,13,.82);backdrop-filter:blur(8px)}
+  .gauge .rail,.gauge .ticks{display:none}
+  .gauge .read{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+  .gauge .read b{font-size:18px;display:inline}
+  .gauge .read small{display:inline}
+}
+
+main{padding-left:150px}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.hero{background:linear-gradient(var(--surface),var(--twilight));padding:110px 0 90px}
+.hero h1{font-size:clamp(3rem,8vw,6rem);margin-bottom:24px}
+.hero h1 em{color:var(--accent)}
+.hero p.lead{font-size:1.25rem;color:#cfe3ec;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:40px}
+.facts div{border-top:1px solid rgba(232,241,245,.35);padding-top:10px}
+.facts b{display:block;font-family:var(--display);font-weight:400;font-size:2.2rem;line-height:1.1}
+.facts span{font-size:14px;color:#cfe3ec}
+@media (max-width:860px){main{padding-left:0;padding-top:48px}section{padding:72px 0}}
+
+.z1{background:linear-gradient(var(--twilight),#0a3250)}
+.z2{background:linear-gradient(#0a3250,var(--midnight))}
+.z3{background:linear-gradient(var(--midnight),#061729)}
+.z4{background:linear-gradient(#061729,var(--abyss))}
+.z5{background:linear-gradient(var(--abyss),var(--hadal))}
+.range{font-family:var(--mono);color:var(--glow);font-size:14px;margin:0 0 10px}
+.zone h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:20px}
+.zone p{color:#d4e4ec;max-width:36em;margin:0 0 1em}
+.zone .stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 8px;padding:0;list-style:none;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.zone .stats b{color:var(--ink);font-weight:500}
+.card{margin-top:28px;padding:18px 20px;border-left:3px solid var(--accent);background:rgba(127,227,210,.07);max-width:36em}
+.card h3{font-size:1.5rem;margin-bottom:6px}
+.card p{margin:0;font-size:16px;color:#cfe3ec}
+
+.end{background:var(--hadal);padding:80px 0 120px}
+.end h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:18px}
+.end p{color:var(--muted);max-width:36em}
+.end ul{padding-left:1.1em;color:var(--muted);font-size:16px}
+.end li{margin-bottom:6px}
+.btn{display:inline-block;margin-top:20px;padding:10px 18px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);background:none;font:500 15px var(--body);cursor:pointer}
+.btn:hover{background:rgba(127,227,210,.12)}
+.foot{margin-top:56px;font-size:13px;color:#6f8a99}
